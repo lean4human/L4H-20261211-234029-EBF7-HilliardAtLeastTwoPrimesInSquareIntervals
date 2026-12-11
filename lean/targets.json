@@ -24,6 +24,30 @@
           "value": "猜想要求从第十八项起，每个指定的平方数上方区间都含有至少两个素数。"
         }
       },
+      "review": {
+        "boundary_cases": "Seventeen is outside the conclusion and eighteen is inside it. The lower endpoint is excluded, and the integer upper endpoint is included because it is one quarter below the upper square.",
+        "correspondence": {
+          "conclusion": "The cardinal of the filtered interval is a natural number. Its being at least two is equivalent to its being greater than one.",
+          "correspondence": "The Lean predicate filters the equivalent finite interval by natural primality and requires its cardinal to be at least two at every index from eighteen onward.",
+          "definitions": "The sequence counts primes strictly between the lower square and the square obtained by adding one half to the index before squaring. The latter square lies one quarter above the integer upper bound used in Lean.",
+          "hypotheses": "The OEIS sequence starts at one. A natural index at least eighteen is positive, and every integer at least eighteen is represented by a natural number.",
+          "reviewer": "site-review-JgeNAFwMpNeqIgoX8dFMCLrGoqEBHl5SKFiXYbF58F4",
+          "scope": "The frozen target covers the first conjecture in Hilliard’s opening OEIS comment. The following sentence posits an eventual strict increase of successive counts and has a separate theorem and topic.",
+          "source_statement": "The first conjecture in the opening comment of OEIS entry A089610 requires the prime count to exceed one at every index after seventeen."
+        },
+        "dependencies": "The target imports Mathlib and uses only natural arithmetic, the standard finite interval, the standard primality predicate, filtering, and cardinality.",
+        "domains": "Indices in the source sequence start among positive integers. Lean quantifies over natural numbers and uses the threshold eighteen. Every prime in the interval is a positive integer.",
+        "evidence": {
+          "audit_sha256": "bfe20be071cc70c7b1894295152fad673d977cdb9d5386bf9edce6daf456bb5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "145d1bd0a14c769091f4b67ddf3996af03441be58e1b4e86d5496a9030736ae9"
+        },
+        "nonvacuity": "The index eighteen satisfies the sole threshold, with primes 331 and 337 in its interval. The quantifier ranges over all later natural indices as well.",
+        "preparer": "site-publication-17630686ab7d8b329d4d24374427862f4d31a9b9",
+        "reviewer": "site-review-JgeNAFwMpNeqIgoX8dFMCLrGoqEBHl5SKFiXYbF58F4",
+        "source_sha256": "bd0a46c3a20cd68fd879e3664fb1e7f71e6cb26b41fb36b5a7d3d226d3cd557c",
+        "target_digest": "5c9b80ba9e5b225ca51ab8d635c28079ce0dd9f25787f4938134e09e61585255"
+      },
       "source": {
         "authors": [
           "Cino Hilliard"
@@ -34,7 +58,7 @@
         "revision": "17630686ab7d8b329d4d24374427862f4d31a9b9",
         "sha256": "bd0a46c3a20cd68fd879e3664fb1e7f71e6cb26b41fb36b5a7d3d226d3cd557c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c9b80ba9e5b225ca51ab8d635c28079ce0dd9f25787f4938134e09e61585255"
     }
   }
