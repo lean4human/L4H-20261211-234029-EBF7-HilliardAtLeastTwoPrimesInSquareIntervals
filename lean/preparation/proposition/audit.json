@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower square is excluded by the left-open interval. The integer upper endpoint is included, as confirmed by the OEIS difference of prime-counting functions.",
+      "clause": "interval-prime-count",
+      "conclusion": "Filtering the interval by primality and taking its cardinal counts each eligible prime exactly once, yielding the sequence value used by the conjecture.",
+      "definitions": "The upper square expands to the index squared plus the index plus one quarter. An integer prime below that square is at most the index squared plus the index.",
+      "dependencies": "Mathlib supplies the finite left-open right-closed interval, natural primality, finite filtering and cardinality used in the count.",
+      "hypotheses": "Positive indices in the source give positive lower endpoints. Lean applies the count at indices at least eighteen, where the source definition already applies.",
+      "nonvacuity": "At index eighteen the interval runs from just above 324 through 342 and contains primes 331 and 337, which accords with the eighteenth term in the entry.",
+      "quantifiers": "The manuscript defines the count for each positive integer index. The displayed Lean expression supplies that count for every index admitted by the theorem.",
+      "scope_and_credit": "Hilliard’s OEIS entry gives the square interval. Noe’s dated comment records the equivalent integer-endpoint description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes seventeen, whose count in the published list is one. It includes eighteen, whose count is two, and every greater index.",
+      "clause": "uniform-lower-bound-from-eighteen",
+      "conclusion": "For each qualifying index, the Lean proposition asserts that the cardinality of the prime filter is at least two, preserving the direction of Hilliard’s bound.",
+      "definitions": "The sequence takes natural-number values because it counts primes. A count greater than one is therefore equivalent to a count of at least two.",
+      "dependencies": "This obligation uses natural-number order and the interval prime count directly. It requires no assumption about comparisons between successive counts.",
+      "hypotheses": "Eighteen is the fixed lower bound on the index and the only hypothesis. It implies the positivity used to define the source sequence.",
+      "nonvacuity": "The prerequisite holds at eighteen and at every subsequent natural index. A check at the first qualifying index illustrates the scope of the universal statement.",
+      "quantifiers": "After seventeen means every integer index at least eighteen. Lean quantifies universally over natural indices and imposes exactly this threshold.",
+      "scope_and_credit": "The source is Hilliard’s first conjecture in the OEIS opening comment. The same comment’s second conjecture concerns eventual strict increase and has a distinct resolution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "145d1bd0a14c769091f4b67ddf3996af03441be58e1b4e86d5496a9030736ae9",
+  "repository": "lean4human/L4H-20261211-234029-EBF7-HilliardAtLeastTwoPrimesInSquareIntervals",
+  "reviewer_operation": "site-review-JgeNAFwMpNeqIgoX8dFMCLrGoqEBHl5SKFiXYbF58F4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry names the prime interval, gives its first index as one, and states the fixed lower-bound conjecture in a complete sentence. Its prime-counting formulas and Noe’s comment support the exact integer endpoint conversion. The frozen manuscript gives the count definition and the full conjecture, and the two anchored clauses account for the corresponding Lean proposition. Hilliard’s next sentence asks a separate question about successive counts.",
+  "source_digest": "bd0a46c3a20cd68fd879e3664fb1e7f71e6cb26b41fb36b5a7d3d226d3cd557c",
+  "target_id": "proposition"
+}
